@@ -1,11 +1,10 @@
 # Implementation & Audit Log (Owner-Verified in Power BI Desktop)
 
-> **Status:** All model, Power Query, PBIR visual, icon, and documentation updates applied, validated with **0 structural errors**, and confirmed working by the project owner in Power BI Desktop (21 December 2026).  
-> **Release action remaining:** Export a fresh `.pbix` copy from `powerbi/pbip/BankCorp.pbip` (overwriting `powerbi/Banking_Credit_Risk_Loan_Portfolio_Dashboard.pbix`, which still carries the pre-fix 20 Dec 2026 timestamp) and save 6 PNG exports into `assets/screenshots/` before pushing to GitHub.
+> **Status:** All model, Power Query, PBIR visual, icon, documentation, screenshot, and `.pbix` packaging updates are complete, validated with **0 structural errors**, confirmed working by the project owner in Power BI Desktop, and published to GitHub (22 December 2026).
 
 ## 1. Summary of Scope
 
-- **Active single source of truth:** `powerbi/pbip/BankCorp.pbip` (`BankCorp.SemanticModel` + `BankCorp.Report`), backed by `powerbi/Banking_Credit_Risk_Loan_Portfolio_Dashboard.pbix`.
+- **Active single source of truth:** `powerbi/pbip/BankCorp.pbip` (`BankCorp.SemanticModel` + `BankCorp.Report`), packaged alongside synced `powerbi/BankCorp.pbix` (`1,590,864 B`, verified post-fix).
 - **Pre-fix backups (gitignored):**
   - `_reference/pbix_backup_original/Banking Credit Risk & Loan Portfolio Performance Dashboard.pbix`
   - `_reference/pbip_backup_before_fixes/` (full 277-file PBIP snapshot)
@@ -111,4 +110,4 @@ See [`KPI_DICTIONARY.md`](KPI_DICTIONARY.md) for all 44 measures and [`DATA_MODE
 Open `powerbi/pbip/BankCorp.pbip` in Power BI Desktop and confirm each item before marking the project complete:
 
 - [x] Owner confirmed `BankCorp.pbip` updates look correct in Power BI Desktop (21 December 2026).
-- [ ] **Final release packaging:** Save updated `.pbix` from `powerbi/pbip/BankCorp.pbip` over `powerbi/Banking_Credit_Risk_Loan_Portfolio_Dashboard.pbix` and export 6 PNG screenshots (5 pages + Model view) into `assets/screenshots/`.
+- [x] **Final release packaging:** Saved synced post-fix `powerbi/BankCorp.pbix` (`1,590,864 B`) from `powerbi/pbip/BankCorp.pbip` and exported all 6 PNG screenshots (5 report pages + Model view) into `assets/screenshots/` (21–22 December 2026).
