@@ -1,0 +1,57 @@
+table Dim_Payment_Date
+	lineageTag: 2923b79f-abde-47a3-8884-e9e595c13cc0
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: General Date
+		lineageTag: 1af272f3-8641-4b12-83b9-65c47724131f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year = YEAR ( Dim_Payment_Date[Date] )
+		formatString: 0
+		lineageTag: 824cc205-8a57-4fe2-8d3a-f3e39b19415c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number' = MONTH(Dim_Payment_Date[Date])
+		formatString: 0
+		lineageTag: 85f0a4d3-b084-4520-9c38-0ffec7e20ab0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Name' = FORMAT (Dim_Payment_Date[Date],"MMMM")
+		lineageTag: 0f40f299-9ed2-4dbc-8dff-00437ac88cef
+		summarizeBy: none
+		sortByColumn: 'Month Number'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year-Month = FORMAT (Dim_Payment_Date[Date],"MMM yyyy")
+		lineageTag: b0af3728-fedd-4a3e-ba16-87eb70989969
+		summarizeBy: none
+		sortByColumn: 'Year-Month Sort'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year-Month Sort' = YEAR (Dim_Payment_Date[Date]) * 100 + MONTH ( Dim_Payment_Date[Date])
+		formatString: 0
+		lineageTag: 1749b033-4962-4f26-829c-9472073b2cb5
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Payment_Date = calculated
+		mode: import
+		source =
+				
+				CALENDAR ( DATE ( 2024, 1, 1 ),  DATE ( 2026, 12, 31 ))
+
+	annotation PBI_Id = dac322cfc96d4b20ab0d2320a0d42af0
+

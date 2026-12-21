@@ -1,0 +1,24 @@
+relationship AutoDetected_331468dc-8704-4b1b-b01a-c1fa40b055be
+	fromColumn: Fact_Loans.Branch_ID
+	toColumn: Dim_Branches.Branch_ID
+
+relationship AutoDetected_2c2ee5f9-1bd5-402e-b936-652895689900
+	fromColumn: Fact_Loans.Customer_ID
+	toColumn: Dim_Customers.Customer_ID
+
+relationship AutoDetected_961264d8-dbe2-46b6-b4bb-6621a2436f2a
+	fromColumn: Fact_Loans.Product_ID
+	toColumn: Dim_LoanProducts.Product_ID
+
+relationship AutoDetected_b430a7aa-6b84-43e2-87c8-faa72e980a72
+	fromColumn: Fact_Repayments.Loan_ID
+	toColumn: Fact_Loans.Loan_ID
+
+relationship becb4ad5-0824-f2bd-4a28-3a4d048b910a
+	fromColumn: Fact_Loans.Disbursal_Date
+	toColumn: Dim_Date.Date
+
+relationship 63d17f89-1479-07ca-a608-679616a2aec5
+	fromColumn: Fact_Repayments.Actual_Payment_Date
+	toColumn: Dim_Payment_Date.Date
+

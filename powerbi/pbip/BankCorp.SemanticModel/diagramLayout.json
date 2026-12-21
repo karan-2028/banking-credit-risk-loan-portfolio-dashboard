@@ -1,0 +1,126 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 338.17408813258527,
+            "y": 0
+          },
+          "nodeIndex": "Dim_Branches",
+          "nodeLineageTag": "20018dc8-7b3a-488f-9c7d-505bc50f332e",
+          "size": {
+            "height": 387.75811191178144,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 2,
+            "y": 0
+          },
+          "nodeIndex": "Dim_Customers",
+          "nodeLineageTag": "c61bc230-ace8-44b5-9913-c9b99b7d81ce",
+          "size": {
+            "height": 556.3401221662466,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 727.43307786862147,
+            "y": 2.3621576290373696
+          },
+          "nodeIndex": "Dim_LoanProducts",
+          "nodeLineageTag": "d9bb3b16-90ca-47cf-92bd-360b949af971",
+          "size": {
+            "height": 319.30364746965881,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 388.45711984739035,
+            "y": 480.24060771920239
+          },
+          "nodeIndex": "Fact_Loans",
+          "nodeLineageTag": "baebb743-2d7a-447e-b615-2347d61c1b2d",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 803.55525480906567,
+            "y": 418.06086824478996
+          },
+          "nodeIndex": "Fact_Repayments",
+          "nodeLineageTag": "142da138-a406-459a-b7ca-30b1ee87de83",
+          "size": {
+            "height": 359.71559664100062,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 1068.468210742773,
+            "y": 17.01320353646652
+          },
+          "nodeIndex": "Dim_Date",
+          "nodeLineageTag": "9003d195-cbd8-4580-9757-a6bb0c685004",
+          "size": {
+            "height": 237.86842713819553,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 1126.5552548090657,
+            "y": 437.030434122395
+          },
+          "nodeIndex": "Dim_Payment_Date",
+          "nodeLineageTag": "2923b79f-abde-47a3-8884-e9e595c13cc0",
+          "size": {
+            "height": 256.80264070729322,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 1408.5552548090657,
+            "y": 307.030434122395
+          },
+          "nodeIndex": "RefreshInfo",
+          "nodeLineageTag": "93bb9d1c-a11b-438d-b4c5-5a4f0d4fe87f",
+          "size": {
+            "height": 145,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 68.658779793300184,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

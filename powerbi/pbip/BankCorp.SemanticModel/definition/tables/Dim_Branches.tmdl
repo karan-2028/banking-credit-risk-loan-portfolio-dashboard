@@ -1,0 +1,121 @@
+table Dim_Branches
+	lineageTag: 20018dc8-7b3a-488f-9c7d-505bc50f332e
+
+	measure 'Total Branches' = DISTINCTCOUNT ( Dim_Branches[Branch_ID] )
+		formatString: #,0
+		lineageTag: 1b6e4e72-9c53-4a8e-b8c1-2f47d5a8c901
+
+	column Branch_ID
+		dataType: string
+		lineageTag: 1845069e-db52-4325-9405-b9c625c2eeb5
+		summarizeBy: none
+		sourceColumn: Branch_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Branch_Name
+		dataType: string
+		lineageTag: 610f7440-7074-418c-ab95-c2810dffa7a1
+		summarizeBy: none
+		sourceColumn: Branch_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: fc92550c-f07b-4c8f-ada5-a5fb31131c1d
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: 1bf3dff1-6d12-425e-bb06-8b24d9d2fc2d
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 70bd3c8d-7726-47e8-b584-ed28f77c3055
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column Branch_Tier
+		dataType: string
+		lineageTag: f509c9ce-0a42-4816-a027-68e75cbd38cb
+		summarizeBy: none
+		sourceColumn: Branch_Tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column Branch_Manager
+		dataType: string
+		lineageTag: 65639991-cffa-4181-8157-03830209dc07
+		summarizeBy: none
+		sourceColumn: Branch_Manager
+
+		annotation SummarizationSetBy = Automatic
+
+	column Opening_Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 14378260-7d38-42cd-bda1-22bc7f597466
+		summarizeBy: none
+		sourceColumn: Opening_Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Annual_Disbursement_Target
+		dataType: int64
+		formatString: #,0
+		lineageTag: d0d3e9fd-153d-4ba9-8711-cb0f362115dd
+		summarizeBy: sum
+		sourceColumn: Annual_Disbursement_Target
+
+		annotation SummarizationSetBy = Automatic
+
+	column Index
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6dc009ac-a587-473f-9e60-4478ae1069b5
+		summarizeBy: none
+		sourceColumn: Index
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Index.1'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 25c0f8f1-6712-4cd4-a8b5-f432d161b5f6
+		summarizeBy: none
+		sourceColumn: Index.1
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Branches = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolderPath, "\") & "\Dim_Branches.csv"),[Delimiter=",", Columns=9, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Branch_ID", type text}, {"Branch_Name", type text}, {"City", type text}, {"State", type text}, {"Region", type text}, {"Branch_Tier", type text}, {"Branch_Manager", type text}, {"Opening_Date", type date}, {"Annual_Disbursement_Target", Int64.Type}}),
+				    #"Trimmed Text" = Table.TransformColumns(#"Changed Type",{{"Branch_ID", Text.Trim, type text}, {"Branch_Name", Text.Trim, type text}, {"City", Text.Trim, type text}, {"State", Text.Trim, type text}, {"Region", Text.Trim, type text}, {"Branch_Tier", Text.Trim, type text}, {"Branch_Manager", Text.Trim, type text}}),
+				    #"Normalized Region" = Table.TransformColumns(#"Trimmed Text",{{"Region", Text.Proper, type text}}),
+				    #"Added Index" = Table.AddIndexColumn(#"Normalized Region", "Index", 0, 1, Int64.Type),
+				    #"Added Index1" = Table.AddIndexColumn(#"Added Index", "Index.1", 1, 1, Int64.Type)
+				in
+				    #"Added Index1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

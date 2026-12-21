@@ -1,0 +1,63 @@
+table Dim_Date
+	lineageTag: 9003d195-cbd8-4580-9757-a6bb0c685004
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: General Date
+		lineageTag: b6a30bb4-dfae-4aeb-90c4-15ceb05f6cb0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year = YEAR ( Dim_Date[Date] )
+		formatString: 0
+		lineageTag: 24b3f964-f744-47a7-a63d-898c71837b54
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number' = MONTH ( Dim_Date[Date] )
+		formatString: 0
+		lineageTag: f39adaf9-7afa-4416-96b2-0ce1e3ccf315
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Name' = FORMAT ( Dim_Date[Date], "MMMM" )
+		lineageTag: 15258e40-6027-481d-b7bb-50ac6abc984b
+		summarizeBy: none
+		sortByColumn: 'Month Number'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year-Month = FORMAT ( Dim_Date[Date], "MMM yyyy" )
+		lineageTag: caf93f0b-b271-488a-9ffa-c377939a831a
+		summarizeBy: none
+		sortByColumn: 'Year-Month Sort'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year-Month Sort' =
+			
+			YEAR ( Dim_Date[Date] ) * 100
+			    + MONTH ( Dim_Date[Date] )
+		formatString: 0
+		lineageTag: fdaba8b2-2170-44b6-8c62-d431938f7c8c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Date = calculated
+		mode: import
+		source =
+				
+				CALENDAR (
+				    DATE ( 2024, 1, 1 ),
+				    DATE ( 2026, 12, 31 )
+				)
+
+	annotation PBI_Id = 9b76c275c10540748da886d417139924
+

@@ -1,0 +1,96 @@
+table Dim_LoanProducts
+	lineageTag: d9bb3b16-90ca-47cf-92bd-360b949af971
+
+	column Product_ID
+		dataType: string
+		lineageTag: 8eb92625-7784-476e-8b6e-01c25c313a33
+		summarizeBy: none
+		sourceColumn: Product_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product_Name
+		dataType: string
+		lineageTag: 767d181d-52cc-4267-8865-ab0efeb0b261
+		summarizeBy: none
+		sourceColumn: Product_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Collateral_Type
+		dataType: string
+		lineageTag: 13e3df9c-5646-487d-9e55-46faa10af197
+		summarizeBy: none
+		sourceColumn: Collateral_Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Base_Interest_Rate_Pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: 59cf24b1-aef3-4437-bb9d-db3a1e9c2b01
+		summarizeBy: none
+		sourceColumn: Base_Interest_Rate_Pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column Min_Tenure_Months
+		dataType: int64
+		formatString: 0
+		lineageTag: d9193260-a1c6-4daa-afd9-c0c5ce29c4ee
+		summarizeBy: none
+		sourceColumn: Min_Tenure_Months
+
+		annotation SummarizationSetBy = Automatic
+
+	column Max_Tenure_Months
+		dataType: int64
+		formatString: 0
+		lineageTag: 5d297f54-6928-4053-b484-101002e0ab22
+		summarizeBy: none
+		sourceColumn: Max_Tenure_Months
+
+		annotation SummarizationSetBy = Automatic
+
+	column Min_Loan_Amount
+		dataType: int64
+		formatString: #,0
+		lineageTag: 6ce66b6b-47d3-48cd-9cd6-ab815df5a0b9
+		summarizeBy: none
+		sourceColumn: Min_Loan_Amount
+
+		annotation SummarizationSetBy = Automatic
+
+	column Max_Loan_Amount
+		dataType: int64
+		formatString: #,0
+		lineageTag: 1277f9ac-15de-4e91-a3e8-917ab497d0b8
+		summarizeBy: none
+		sourceColumn: Max_Loan_Amount
+
+		annotation SummarizationSetBy = Automatic
+
+	column LGD_Pct
+		dataType: double
+		lineageTag: d1b14971-3b8d-452e-be86-8f5829798099
+		summarizeBy: none
+		sourceColumn: LGD_Pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Dim_LoanProducts = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolderPath, "\") & "\Dim_LoanProducts.csv"),[Delimiter=",", Columns=9, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Product_ID", type text}, {"Product_Name", type text}, {"Collateral_Type", type text}, {"Base_Interest_Rate_Pct", type number}, {"Min_Tenure_Months", Int64.Type}, {"Max_Tenure_Months", Int64.Type}, {"Min_Loan_Amount", Int64.Type}, {"Max_Loan_Amount", Int64.Type}, {"LGD_Pct", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

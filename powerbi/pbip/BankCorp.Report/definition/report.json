@@ -1,0 +1,260 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.5.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "Fluent2-CY26SU10",
+      "reportVersionAtImport": {
+        "visual": "2.14.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "SharedResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "Fluent2-CY26SU10",
+          "path": "BaseThemes/Fluent2-CY26SU10.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "01_Executive_Overview9477751755001487.png",
+          "path": "01_Executive_Overview9477751755001487.png",
+          "type": "Image"
+        },
+        {
+          "name": "02_Credit_Risk_Repayment2879828870349145.png",
+          "path": "02_Credit_Risk_Repayment2879828870349145.png",
+          "type": "Image"
+        },
+        {
+          "name": "03_Branch_Performance6994944317886289.png",
+          "path": "03_Branch_Performance6994944317886289.png",
+          "type": "Image"
+        },
+        {
+          "name": "04_Loan_Payment_Trends20606708862546574.png",
+          "path": "04_Loan_Payment_Trends20606708862546574.png",
+          "type": "Image"
+        },
+        {
+          "name": "05_Customer_Explorer1489375220785909.png",
+          "path": "05_Customer_Explorer1489375220785909.png",
+          "type": "Image"
+        },
+        {
+          "name": "age_calendar10457376330622581.png",
+          "path": "age_calendar10457376330622581.png",
+          "type": "Image"
+        },
+        {
+          "name": "age_group_users9297430809821879.png",
+          "path": "age_group_users9297430809821879.png",
+          "type": "Image"
+        },
+        {
+          "name": "avatar_customer_neutral.svg",
+          "path": "avatar_customer_neutral.svg",
+          "type": "Image"
+        },
+        {
+          "name": "bankcorp_bank_icon_white(1)49414112521598175.png",
+          "path": "bankcorp_bank_icon_white(1)49414112521598175.png",
+          "type": "Image"
+        },
+        {
+          "name": "city_location690498915130091.png",
+          "path": "city_location690498915130091.png",
+          "type": "Image"
+        },
+        {
+          "name": "credit_score_gauge371659513427829.png",
+          "path": "credit_score_gauge371659513427829.png",
+          "type": "Image"
+        },
+        {
+          "name": "customer_since4272859066715182.png",
+          "path": "customer_since4272859066715182.png",
+          "type": "Image"
+        },
+        {
+          "name": "dti_band03416489683899104.png",
+          "path": "dti_band03416489683899104.png",
+          "type": "Image"
+        },
+        {
+          "name": "dti_ratio6826545162835599.png",
+          "path": "dti_ratio6826545162835599.png",
+          "type": "Image"
+        },
+        {
+          "name": "employment_briefcase8151159692983677.png",
+          "path": "employment_briefcase8151159692983677.png",
+          "type": "Image"
+        },
+        {
+          "name": "gender_person8785613566921193.png",
+          "path": "gender_person8785613566921193.png",
+          "type": "Image"
+        },
+        {
+          "name": "home_ownership7155070308457494.png",
+          "path": "home_ownership7155070308457494.png",
+          "type": "Image"
+        },
+        {
+          "name": "income_band6703678819237605.png",
+          "path": "income_band6703678819237605.png",
+          "type": "Image"
+        },
+        {
+          "name": "kpi_amount_paid.svg",
+          "path": "kpi_amount_paid.svg",
+          "type": "Image"
+        },
+        {
+          "name": "kpi_at_risk_loans.svg",
+          "path": "kpi_at_risk_loans.svg",
+          "type": "Image"
+        },
+        {
+          "name": "kpi_at_risk_rate.svg",
+          "path": "kpi_at_risk_rate.svg",
+          "type": "Image"
+        },
+        {
+          "name": "kpi_average_annual_income.svg",
+          "path": "kpi_average_annual_income.svg",
+          "type": "Image"
+        },
+        {
+          "name": "kpi_average_loan_amount.svg",
+          "path": "kpi_average_loan_amount.svg",
+          "type": "Image"
+        },
+        {
+          "name": "kpi_default_rate.svg",
+          "path": "kpi_default_rate.svg",
+          "type": "Image"
+        },
+        {
+          "name": "kpi_defaulted_loans.svg",
+          "path": "kpi_defaulted_loans.svg",
+          "type": "Image"
+        },
+        {
+          "name": "kpi_late_loan_rate.svg",
+          "path": "kpi_late_loan_rate.svg",
+          "type": "Image"
+        },
+        {
+          "name": "kpi_late_loans.svg",
+          "path": "kpi_late_loans.svg",
+          "type": "Image"
+        },
+        {
+          "name": "kpi_on_time_rate.svg",
+          "path": "kpi_on_time_rate.svg",
+          "type": "Image"
+        },
+        {
+          "name": "kpi_outstanding_principal.svg",
+          "path": "kpi_outstanding_principal.svg",
+          "type": "Image"
+        },
+        {
+          "name": "kpi_paid_to_scheduled.svg",
+          "path": "kpi_paid_to_scheduled.svg",
+          "type": "Image"
+        },
+        {
+          "name": "kpi_payment_records.svg",
+          "path": "kpi_payment_records.svg",
+          "type": "Image"
+        },
+        {
+          "name": "kpi_scheduled_emi.svg",
+          "path": "kpi_scheduled_emi.svg",
+          "type": "Image"
+        },
+        {
+          "name": "kpi_total_branches.svg",
+          "path": "kpi_total_branches.svg",
+          "type": "Image"
+        },
+        {
+          "name": "kpi_total_customers.svg",
+          "path": "kpi_total_customers.svg",
+          "type": "Image"
+        },
+        {
+          "name": "kpi_total_loan_amount.svg",
+          "path": "kpi_total_loan_amount.svg",
+          "type": "Image"
+        },
+        {
+          "name": "kpi_total_loans.svg",
+          "path": "kpi_total_loans.svg",
+          "type": "Image"
+        },
+        {
+          "name": "refresh-5123172561280219962.png",
+          "path": "refresh-5123172561280219962.png",
+          "type": "Image"
+        },
+        {
+          "name": "state_map8391382464706055.png",
+          "path": "state_map8391382464706055.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true
+  },
+  "linguisticSchemaSyncVersion": 2
+}

@@ -1,0 +1,360 @@
+table Dim_Customers
+	lineageTag: c61bc230-ace8-44b5-9913-c9b99b7d81ce
+
+	measure 'Average Credit Score' =
+			
+			VAR SelectedBorrowers =
+			    VALUES ( Fact_Loans[Customer_ID] )
+			RETURN
+			    CALCULATE (
+			        AVERAGE ( Dim_Customers[Credit_Score] ),
+			        TREATAS (
+			            SelectedBorrowers,
+			            Dim_Customers[Customer_ID]
+			        )
+			    )
+		formatString: #,0.00
+		lineageTag: c43989f4-f819-4c13-8ad1-a93d1fb2cca5
+
+	measure 'Average Annual Income' =
+			
+			VAR SelectedBorrowers =
+			    VALUES ( Fact_Loans[Customer_ID] )
+			RETURN
+			    CALCULATE (
+			        AVERAGE ( Dim_Customers[Annual_Income] ),
+			        TREATAS (
+			            SelectedBorrowers,
+			            Dim_Customers[Customer_ID]
+			        )
+			    )
+		formatString: #,0.00
+		lineageTag: e7d294e0-3cad-43ce-9211-bf4fd52f0ba4
+
+	measure 'Average DTI Ratio' =
+			
+			VAR BorrowersInCurrentLoanSelection =
+			    VALUES ( Fact_Loans[Customer_ID] )
+			VAR AverageDTIPercentagePoints =
+			    CALCULATE (
+			        AVERAGE ( Dim_Customers[DTI_Ratio_Pct] ),
+			        TREATAS (
+			            BorrowersInCurrentLoanSelection,
+			            Dim_Customers[Customer_ID]
+			        )
+			    )
+			RETURN
+			    DIVIDE ( AverageDTIPercentagePoints, 100 )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 48ca4a33-9344-4f4c-86fd-0d2565956c53
+
+	measure 'Average Customer Age' =
+			
+			VAR SelectedBorrowers =
+			    VALUES ( Fact_Loans[Customer_ID] )
+			RETURN
+			    CALCULATE (
+			        AVERAGE ( Dim_Customers[Age] ),
+			        TREATAS (
+			            SelectedBorrowers,
+			            Dim_Customers[Customer_ID]
+			        )
+			    )
+		formatString: #,0.00
+		lineageTag: 406db665-3d93-4a6b-bffd-ef931e0b3d9e
+
+	measure 'Total Customers' = DISTINCTCOUNT ( Dim_Customers[Customer_ID] )
+		formatString: #,0
+		lineageTag: fdf2f2c7-5ab0-4f1c-bf32-803752df4ade
+
+	measure 'Selected Customer DTI' =
+			
+			VAR CustomerDTI =
+			    SELECTEDVALUE(Dim_Customers[DTI_Ratio_Pct])
+			RETURN
+			    IF(
+			        ISBLANK(CustomerDTI),
+			        BLANK(),
+			        FORMAT(CustomerDTI, "0.00") & "%"
+			    )
+		lineageTag: 750fe893-0513-4e3d-ab2c-8036852adcc1
+
+	measure 'Selected Customer Age' = SELECTEDVALUE ( Dim_Customers[Age] )
+		formatString: 0
+		lineageTag: 2a7c8d91-4f3b-4c6e-9d1a-5e7b2c4f8a11
+
+	measure 'Selected Customer Annual Income' = SELECTEDVALUE ( Dim_Customers[Annual_Income] )
+		formatString: #,0.00
+		lineageTag: 3b8d9e02-5a4c-4d7f-ae2b-6f8c3d5e9b22
+
+	measure 'Selected Customer Credit Score' = SELECTEDVALUE ( Dim_Customers[Credit_Score] )
+		formatString: 0
+		lineageTag: 4c9e0f13-6b5d-4e8a-bf3c-7a9d4e6f0c33
+
+	column Customer_ID
+		dataType: string
+		lineageTag: 0671815f-67c5-4be0-9238-501323a3f3c1
+		summarizeBy: none
+		sourceColumn: Customer_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Full_Name
+		dataType: string
+		lineageTag: 92d89745-78a0-41f8-874f-a7547ff42fbe
+		summarizeBy: none
+		sourceColumn: Full_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: string
+		lineageTag: 9eb2ee09-e6eb-4c48-b6f6-3ab2aadf9e67
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column Age
+		dataType: int64
+		formatString: 0
+		lineageTag: 20768afb-2880-46da-b30c-3dca743c0e44
+		summarizeBy: none
+		sourceColumn: Age
+
+		annotation SummarizationSetBy = Automatic
+
+	column Employment_Type
+		dataType: string
+		lineageTag: 6e2606db-7171-43a1-82a5-265a9bb6b9d0
+		summarizeBy: none
+		sourceColumn: Employment_Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Home_Ownership
+		dataType: string
+		lineageTag: 3bca59e4-9a1b-41ad-b323-01475252fb62
+		summarizeBy: none
+		sourceColumn: Home_Ownership
+
+		annotation SummarizationSetBy = Automatic
+
+	column Annual_Income
+		dataType: int64
+		formatString: #,0
+		lineageTag: 63612fe9-b63f-4119-921c-af18910b198c
+		summarizeBy: none
+		sourceColumn: Annual_Income
+
+		annotation SummarizationSetBy = Automatic
+
+	column Credit_Score
+		dataType: int64
+		formatString: 0
+		lineageTag: 60c2bc74-4665-4755-aae2-07642c37b6f9
+		summarizeBy: none
+		sourceColumn: Credit_Score
+
+		annotation SummarizationSetBy = Automatic
+
+	column DTI_Ratio_Pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: b092b119-6c74-49bc-b124-130448a710ee
+		summarizeBy: none
+		sourceColumn: DTI_Ratio_Pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: f70806ca-c349-4b39-b2a0-1fea22600248
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: 2d991c00-a30f-4354-80bb-e033cbbb9fa2
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column Customer_Since_Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e4ffbefe-6430-446f-a913-556483eae620
+		summarizeBy: none
+		sourceColumn: Customer_Since_Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Age Group' =
+			
+			SWITCH (
+			    TRUE (),
+			    ISBLANK ( Dim_Customers[Age] ), "Unknown / Missing",
+			    Dim_Customers[Age] < 30, "20-29",
+			    Dim_Customers[Age] < 40, "30-39",
+			    Dim_Customers[Age] < 50, "40-49",
+			    Dim_Customers[Age] < 60, "50-59",
+			    Dim_Customers[Age] < 70, "60-69",
+			    "Outside defined bands"
+			)
+		lineageTag: 6d8c28db-e4dc-4f33-b9b4-451ffd1d48e9
+		summarizeBy: none
+		sortByColumn: 'Age Group Sort'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Credit Score Band' =
+			
+			SWITCH (
+			    TRUE (),
+			    ISBLANK ( Dim_Customers[Credit_Score] ), "Unknown / Missing",
+			    Dim_Customers[Credit_Score] < 600, "Below 600",
+			    Dim_Customers[Credit_Score] < 650, "600-649",
+			    Dim_Customers[Credit_Score] < 700, "650-699",
+			    Dim_Customers[Credit_Score] < 750, "700-749",
+			    Dim_Customers[Credit_Score] < 800, "750-799",
+			    "800+"
+			)
+		lineageTag: 69135600-fba9-4ba5-98e9-2f93535ddf3f
+		summarizeBy: none
+		sortByColumn: 'Credit Score Band Sort'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Income Band' =
+			
+			SWITCH (
+			    TRUE (),
+			    ISBLANK ( Dim_Customers[Annual_Income] ), "Unknown / Missing",
+			    Dim_Customers[Annual_Income] < 450000, "Below 450,000",
+			    Dim_Customers[Annual_Income] < 650000, "450,000-649,999",
+			    Dim_Customers[Annual_Income] < 1000000, "650,000-999,999",
+			    Dim_Customers[Annual_Income] < 1500000, "1,000,000-1,499,999",
+			    "1,500,000+"
+			)
+		lineageTag: 83c79db4-80ce-42d1-93bb-cec87e188db5
+		summarizeBy: none
+		sortByColumn: 'Income Band Sort'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'DTI Band' =
+			
+			SWITCH (
+			    TRUE (),
+			    ISBLANK ( Dim_Customers[DTI_Ratio_Pct] ), "Unknown / Missing",
+			    Dim_Customers[DTI_Ratio_Pct] < 20, "Below 20%",
+			    Dim_Customers[DTI_Ratio_Pct] < 30, "20%-<30%",
+			    Dim_Customers[DTI_Ratio_Pct] < 40, "30%-<40%",
+			    Dim_Customers[DTI_Ratio_Pct] < 50, "40%-<50%",
+			    "50%+"
+			)
+		lineageTag: bfe46a56-a4dc-4372-b713-32dd09ec3867
+		summarizeBy: none
+		sortByColumn: 'DTI Band Sort'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Age Group Sort' =
+			
+			SWITCH (
+			    TRUE (),
+			    ISBLANK ( Dim_Customers[Age] ), 99,
+			    Dim_Customers[Age] < 30, 1,
+			    Dim_Customers[Age] < 40, 2,
+			    Dim_Customers[Age] < 50, 3,
+			    Dim_Customers[Age] < 60, 4,
+			    Dim_Customers[Age] < 70, 5,
+			    98
+			)
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5d1a2b3c-7e8f-4a9b-8c1d-2e3f4a5b6c01
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Credit Score Band Sort' =
+			
+			SWITCH (
+			    TRUE (),
+			    ISBLANK ( Dim_Customers[Credit_Score] ), 99,
+			    Dim_Customers[Credit_Score] < 600, 1,
+			    Dim_Customers[Credit_Score] < 650, 2,
+			    Dim_Customers[Credit_Score] < 700, 3,
+			    Dim_Customers[Credit_Score] < 750, 4,
+			    Dim_Customers[Credit_Score] < 800, 5,
+			    6
+			)
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6e2b3c4d-8f9a-4b0c-9d2e-3f4a5b6c7d02
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Income Band Sort' =
+			
+			SWITCH (
+			    TRUE (),
+			    ISBLANK ( Dim_Customers[Annual_Income] ), 99,
+			    Dim_Customers[Annual_Income] < 450000, 1,
+			    Dim_Customers[Annual_Income] < 650000, 2,
+			    Dim_Customers[Annual_Income] < 1000000, 3,
+			    Dim_Customers[Annual_Income] < 1500000, 4,
+			    5
+			)
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7f3c4d5e-9a0b-4c1d-ae3f-4a5b6c7d8e03
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'DTI Band Sort' =
+			
+			SWITCH (
+			    TRUE (),
+			    ISBLANK ( Dim_Customers[DTI_Ratio_Pct] ), 99,
+			    Dim_Customers[DTI_Ratio_Pct] < 20, 1,
+			    Dim_Customers[DTI_Ratio_Pct] < 30, 2,
+			    Dim_Customers[DTI_Ratio_Pct] < 40, 3,
+			    Dim_Customers[DTI_Ratio_Pct] < 50, 4,
+			    5
+			)
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8a4d5e6f-0b1c-4d2e-bf4a-5b6c7d8e9f04
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Customers = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolderPath, "\") & "\Dim_Customers.csv"),[Delimiter=",", Columns=12, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Customer_ID", type text}, {"Full_Name", type text}, {"Gender", type text}, {"Age", Int64.Type}, {"Employment_Type", type text}, {"Home_Ownership", type text}, {"Annual_Income", Int64.Type}, {"Credit_Score", Int64.Type}, {"DTI_Ratio_Pct", type number}, {"City", type text}, {"State", type text}, {"Customer_Since_Date", type date}}),
+				    #"Trimmed Text" = Table.TransformColumns(#"Changed Type",{{"Full_Name", Text.Trim, type text}, {"Gender", Text.Trim, type text}, {"Employment_Type", Text.Trim, type text}, {"Home_Ownership", Text.Trim, type text}, {"City", Text.Trim, type text}, {"State", Text.Trim, type text}}),
+				    #"Capitalized Each Word" = Table.TransformColumns(#"Trimmed Text",{{"Full_Name", Text.Proper, type text}, {"Gender", Text.Proper, type text}, {"Employment_Type", Text.Proper, type text}, {"Home_Ownership", Text.Proper, type text}, {"City", Text.Proper, type text}, {"State", Text.Proper, type text}})
+				in
+				    #"Capitalized Each Word"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

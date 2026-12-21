@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "BankCorp"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "6d9fc432-468c-4d43-bbb6-df0a12882c3c"
+  }
+}

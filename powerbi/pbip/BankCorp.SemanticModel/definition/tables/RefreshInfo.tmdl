@@ -1,0 +1,41 @@
+table RefreshInfo
+	lineageTag: 93bb9d1c-a11b-438d-b4c5-5a4f0d4fe87f
+
+	measure 'Last Refresh Display' =
+			
+			VAR RefreshDateTime =
+			    MAX(RefreshInfo[LastRefreshDateTime])
+			RETURN
+			    FORMAT(
+			        RefreshDateTime,
+			        "dd MMM yyyy  hh:mm AM/PM"
+			    )
+		lineageTag: 601063a2-fafd-424d-8e14-8752714ed71b
+
+	column LastRefreshDateTime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 16c7b8e6-9d28-4051-8d55-d47dff8f8ff4
+		summarizeBy: none
+		sourceColumn: LastRefreshDateTime
+
+		annotation SummarizationSetBy = Automatic
+
+	partition RefreshInfo = m
+		mode: import
+		source =
+				let
+				    RefreshTime = DateTime.FixedLocalNow(),
+				
+				    Source =
+				        #table(
+				            type table [LastRefreshDateTime = datetime],
+				            {{RefreshTime}}
+				        )
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

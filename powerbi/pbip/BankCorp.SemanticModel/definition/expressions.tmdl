@@ -1,0 +1,7 @@
+expression DataFolderPath = "C:\Users\karan\OneDrive\Desktop\DA PROJECTS\PROJECT 3\New folder\Bankin_Credit_Risk_and_ Loan_Portfolio_Performance_Dashboard\data\raw" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 8c6c9a5e-4e92-4b2e-9a4b-6f2a1d3e8b01
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+

@@ -1,0 +1,369 @@
+table Fact_Loans
+	lineageTag: baebb743-2d7a-447e-b615-2347d61c1b2d
+
+	measure 'Total Loan Amount' = SUM( Fact_Loans[Loan_Amount])
+		formatString: #,0
+		lineageTag: dcb166f1-9450-45ed-a7e2-c2a04218ec0d
+
+	measure 'Total Loans' = DISTINCTCOUNT ( Fact_Loans[Loan_ID] )
+		formatString: #,0
+		lineageTag: bc0d3c3e-575c-410e-bfb4-5eccc5c1bc2f
+
+	measure 'Average Loan Amount' = AVERAGE ( Fact_Loans[Loan_Amount] )
+		formatString: #,0.00
+		lineageTag: d39bfe88-14d0-4330-abac-d8a02820739e
+
+	measure 'Defaulted Loans' =
+			
+			CALCULATE (
+			    DISTINCTCOUNT ( Fact_Loans[Loan_ID] ),
+			    Fact_Loans[Loan_Status]
+			        IN {
+			            "Default / NPA (90+ DPD)",
+			            "Charged Off"
+			        }
+			)
+		formatString: #,0
+		lineageTag: f24ea95f-9536-4587-af1a-fcb3b2eceed7
+
+	measure 'Default Rate' =
+			
+			DIVIDE (
+			    [Defaulted Loans],
+			    [Total Loans],
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 2b3ce499-87f8-44fa-9f11-c340a5bc0e08
+
+	measure 'At-Risk Loans' =
+			
+			CALCULATE (
+			    DISTINCTCOUNT ( Fact_Loans[Loan_ID] ),
+			    Fact_Loans[Loan_Status]
+			        IN {
+			            "Late (1-30 DPD)",
+			            "Late (31-60 DPD)",
+			            "Late (61-90 DPD)",
+			            "Default / NPA (90+ DPD)",
+			            "Charged Off"
+			        }
+			)
+		formatString: #,0
+		lineageTag: eb5a2b13-7729-48a3-aac0-269c4b607757
+
+	measure 'Good/Performing Loans' = ```
+			
+			 CALCULATE(
+			    DISTINCTCOUNT(Fact_Loans[Loan_ID] ),
+			    Fact_Loans[Loan_Status]
+			        IN { "Current", "Fully Paid"
+			        }
+			 )    
+			```
+		formatString: #,0
+		lineageTag: ce2da3d7-a613-404f-a88c-d44189445074
+
+	measure 'Good / Performing Loan Rate' =
+			
+			DIVIDE (
+			    [Good/Performing Loans],
+			    [Total Loans],
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 67b4ce04-c6f8-43e7-93e2-2631023428a2
+
+	measure 'At-Risk Loan Rate' =
+			
+			DIVIDE (
+			    [At-Risk Loans],
+			    [Total Loans],
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: ca25eb58-892c-4e4e-b9f6-c8f68c55f555
+
+	measure 'Late Loans' =
+			
+			CALCULATE (
+			    DISTINCTCOUNT ( Fact_Loans[Loan_ID] ),
+			    Fact_Loans[Loan_Status]
+			        IN {
+			            "Late (1-30 DPD)",
+			            "Late (31-60 DPD)",
+			            "Late (61-90 DPD)"
+			        }
+			)
+		formatString: #,0
+		lineageTag: bc88beca-ddc4-4f65-98b7-3505297bb545
+
+	measure 'Late Loan Rate' =
+			
+			DIVIDE (
+			    [Late Loans],
+			    [Total Loans],
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 42ec54a1-3bde-4750-8b88-366bf3ac0c59
+
+	measure 'Current Loans' =
+			
+			CALCULATE (
+			    DISTINCTCOUNT ( Fact_Loans[Loan_ID] ),
+			    Fact_Loans[Loan_Status] = "Current"
+			)
+		formatString: #,0
+		lineageTag: afcbed13-2188-49e5-a088-621f90d21786
+
+	measure 'Fully Paid Loans' =
+			
+			CALCULATE (
+			    DISTINCTCOUNT ( Fact_Loans[Loan_ID] ),
+			    Fact_Loans[Loan_Status] = "Fully Paid"
+			)
+		formatString: #,0
+		lineageTag: 90c39ba4-772e-48b1-9e65-6fce555230d8
+
+	measure 'Customers with Loans' =
+			
+			DISTINCTCOUNT ( Fact_Loans[Customer_ID] )
+		formatString: #,0
+		lineageTag: 68ffbc37-cc6a-4445-ad7d-a0418329547a
+
+	measure 'Average Interest Rate' =
+			
+			DIVIDE (
+			    AVERAGE ( Fact_Loans[Interest_Rate_Pct] ),
+			    100
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: b67baa79-b556-4f6a-a86f-06df2f6976af
+
+	measure 'Average Loan Tenure (Months)' =
+			
+			AVERAGE ( Fact_Loans[Tenure_Months] )
+		formatString: #,0.00
+		lineageTag: 38c4a7fc-b3be-4f8a-bb06-631790b1878b
+
+	measure 'Total Outstanding Principal' =
+			
+			SUM ( Fact_Loans[Outstanding_Principal] )
+		formatString: #,0.00
+		lineageTag: 61803b1b-9431-46c7-9b86-57210c4a5415
+
+	measure 'Total Processing Fees' =
+			
+			SUM ( Fact_Loans[Processing_Fee] )
+		formatString: #,0
+		lineageTag: 9f39affb-66cd-4ba5-a7c7-7b5342797a99
+
+	measure 'Average Turnaround Days' =
+			
+			AVERAGE ( Fact_Loans[Turnaround_Time_Days] )
+		formatString: #,0.00
+		lineageTag: dd3dd07e-bef7-4ada-928c-452b234b61a1
+
+	measure 'Loan Status Color' =
+			
+			SWITCH(
+			    SELECTEDVALUE(Fact_Loans[Loan_Status]),
+			    "Current", "#21A366",
+			    "Fully Paid", "#238BFA",
+			    "Late (1-30 DPD)", "#FF8C24",
+			    "Late (31-60 DPD)", "#F04B52",
+			    "Late (61-90 DPD)", "#8B45C7",
+			    "Default / NPA (90+ DPD)", "#6A1BB2",
+			    "Charged Off", "#E91E63",
+			    "#808080"
+			)
+		lineageTag: 09b83ef9-ac47-40d7-a70c-6b1b3a3544c8
+
+	column Loan_ID
+		dataType: string
+		lineageTag: 61b1ad24-d489-498e-9ac7-624128a274c8
+		summarizeBy: none
+		sourceColumn: Loan_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Customer_ID
+		dataType: string
+		lineageTag: e70ffae8-4604-4429-8ae6-53f2f9cd3b68
+		summarizeBy: none
+		sourceColumn: Customer_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Branch_ID
+		dataType: string
+		lineageTag: 1baf6f8b-41e1-4156-a683-65cebddce36c
+		summarizeBy: none
+		sourceColumn: Branch_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product_ID
+		dataType: string
+		lineageTag: fbab4a1b-b404-48f3-9d8a-648e980a158c
+		summarizeBy: none
+		sourceColumn: Product_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Application_Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 689c2e68-f86c-4099-8747-933c59381870
+		summarizeBy: none
+		sourceColumn: Application_Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Disbursal_Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0c3b9d0d-20b1-42f9-9a21-7edf2d0bb913
+		summarizeBy: none
+		sourceColumn: Disbursal_Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Turnaround_Time_Days
+		dataType: int64
+		formatString: 0
+		lineageTag: 623af43d-4e46-4423-888c-86ff4078e831
+		summarizeBy: none
+		sourceColumn: Turnaround_Time_Days
+
+		annotation SummarizationSetBy = Automatic
+
+	column Loan_Amount
+		dataType: int64
+		formatString: #,0
+		lineageTag: fd0e593b-2521-4593-97de-a9a1dd62b659
+		summarizeBy: sum
+		sourceColumn: Loan_Amount
+
+		annotation SummarizationSetBy = Automatic
+
+	column Interest_Rate_Pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: ea16c2d0-e9e3-485e-84c7-ecfefda06b3e
+		summarizeBy: none
+		sourceColumn: Interest_Rate_Pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tenure_Months
+		dataType: int64
+		formatString: 0
+		lineageTag: 11e3ab24-5bad-403e-8f08-1482580dc243
+		summarizeBy: none
+		sourceColumn: Tenure_Months
+
+		annotation SummarizationSetBy = Automatic
+
+	column Monthly_EMI
+		dataType: double
+		lineageTag: 31a8d52c-5652-4626-98c9-2e8d1d1cd2eb
+		summarizeBy: sum
+		sourceColumn: Monthly_EMI
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Processing_Fee
+		dataType: int64
+		formatString: 0
+		lineageTag: 46601134-2719-414c-aab0-3a7ec3e76fdd
+		summarizeBy: sum
+		sourceColumn: Processing_Fee
+
+		annotation SummarizationSetBy = Automatic
+
+	column Loan_Purpose
+		dataType: string
+		lineageTag: b767f8e7-cb67-4cd6-8e72-8a125d67e5e4
+		summarizeBy: none
+		sourceColumn: Loan_Purpose
+
+		annotation SummarizationSetBy = Automatic
+
+	column Loan_Status
+		dataType: string
+		lineageTag: 2358b2d3-ce78-4dff-9cf4-27fac8c50f45
+		summarizeBy: none
+		sourceColumn: Loan_Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Days_Past_Due
+		dataType: int64
+		formatString: 0
+		lineageTag: 05707f13-2903-4fd3-9e0e-7b2007311c25
+		summarizeBy: none
+		sourceColumn: Days_Past_Due
+
+		annotation SummarizationSetBy = Automatic
+
+	column Outstanding_Principal
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 905ff930-6e5b-4b2c-a751-4984670fe4ad
+		summarizeBy: sum
+		sourceColumn: Outstanding_Principal
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Loan Performance Group' =
+			
+			SWITCH (
+			    TRUE (),
+			    Fact_Loans[Loan_Status]
+			        IN { "Current", "Fully Paid" },
+			        "Performing",
+			    Fact_Loans[Loan_Status]
+			        IN {
+			            "Late (1-30 DPD)",
+			            "Late (31-60 DPD)",
+			            "Late (61-90 DPD)",
+			            "Default / NPA (90+ DPD)",
+			            "Charged Off"
+			        },
+			        "At-Risk",
+			    "Unknown / Missing"
+			)
+		lineageTag: 8de8e773-2030-4e70-8e8d-88090edcf886
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Loan Status Dot' = UNICHAR(9679)
+		lineageTag: 0779bf75-66ed-4714-ab60-a5fa9a8ed7ca
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_Loans = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolderPath, "\") & "\Fact_Loans.csv"),[Delimiter=",", Columns=16, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Loan_ID", type text}, {"Customer_ID", type text}, {"Branch_ID", type text}, {"Product_ID", type text}, {"Application_Date", type date}, {"Disbursal_Date", type date}, {"Turnaround_Time_Days", Int64.Type}, {"Loan_Amount", Int64.Type}, {"Interest_Rate_Pct", type number}, {"Tenure_Months", Int64.Type}, {"Monthly_EMI", type number}, {"Processing_Fee", Int64.Type}, {"Loan_Purpose", type text}, {"Loan_Status", type text}, {"Days_Past_Due", Int64.Type}, {"Outstanding_Principal", type number}}),
+				    #"Removed Duplicates" = Table.Distinct(#"Changed Type")
+				in
+				    #"Removed Duplicates"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

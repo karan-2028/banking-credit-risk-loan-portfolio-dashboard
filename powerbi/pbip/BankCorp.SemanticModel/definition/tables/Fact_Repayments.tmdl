@@ -1,0 +1,304 @@
+table Fact_Repayments
+	lineageTag: 142da138-a406-459a-b7ca-30b1ee87de83
+
+	measure 'Total Payment Records' =
+			
+			DISTINCTCOUNT ( Fact_Repayments[Payment_ID] )
+		formatString: #,0
+		lineageTag: 5c4178bd-e51a-4187-ba47-4f47c4c04dd2
+
+	measure 'Total Scheduled EMI' =
+			
+			SUM ( Fact_Repayments[Scheduled_EMI] )
+		formatString: #,0.00
+		lineageTag: a1a8df77-8c66-4eca-9f2b-0010d3677991
+
+	measure 'Paid-to-Scheduled Ratio' =
+			
+			DIVIDE (
+			    [Total Amount Paid],
+			    [Total Scheduled EMI],
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: a7d93298-43e2-411f-942f-45723f790887
+
+	measure 'Total Amount Paid' =
+			
+			SUM ( Fact_Repayments[Total_Amount_Paid] )
+		formatString: #,0.00
+		lineageTag: 43d67f6c-3c2d-4807-a192-89b4edc08ee4
+
+	measure 'On-Time Payments' =
+			
+			CALCULATE (
+			    DISTINCTCOUNT ( Fact_Repayments[Payment_ID] ),
+			    Fact_Repayments[Repayment_Status] = "On-Time"
+			)
+		formatString: #,0
+		lineageTag: e0cecb09-6c0b-4ad8-8537-2cb6d8d81db7
+
+	measure 'On-Time Payment Rate' =
+			
+			DIVIDE (
+			    [On-Time Payments],
+			    [Total Payment Records],
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 4c4b3bfe-a50e-468b-ab74-d5258cfbfe0a
+
+	measure 'Late Payments' =
+			
+			CALCULATE (
+			    DISTINCTCOUNT ( Fact_Repayments[Payment_ID] ),
+			    Fact_Repayments[Repayment_Status] = "Late"
+			)
+		formatString: #,0
+		lineageTag: 867f8aab-553b-40cd-b568-64815d17bb9a
+
+	measure 'Late Payment Rate' =
+			
+			DIVIDE (
+			    [Late Payments],
+			    [Total Payment Records],
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 7f453ad3-ca2b-4aae-ab86-65142817966a
+
+	measure 'Partial Payments' =
+			
+			CALCULATE (
+			    DISTINCTCOUNT ( Fact_Repayments[Payment_ID] ),
+			    Fact_Repayments[Repayment_Status] = "Partial"
+			)
+		formatString: #,0
+		lineageTag: 5e41b210-ebef-4328-b9e9-917d20e580c7
+
+	measure 'Missed/Bounced Payments' =
+			
+			CALCULATE (
+			    DISTINCTCOUNT ( Fact_Repayments[Payment_ID] ),
+			    Fact_Repayments[Repayment_Status] = "Missed / Bounced"
+			)
+		formatString: #,0
+		lineageTag: 24f099cc-aad1-49f2-b26f-962029462afc
+
+	measure 'Prepayment Status Records' =
+			
+			CALCULATE (
+			    DISTINCTCOUNT ( Fact_Repayments[Payment_ID] ),
+			    Fact_Repayments[Repayment_Status] = "Prepayment"
+			)
+		formatString: #,0
+		lineageTag: 2a692bce-7152-482e-bb74-f8a4af6c03cd
+
+	measure 'Total Late Fees Paid' =
+			
+			SUM ( Fact_Repayments[Late_Fee_Paid] )
+		formatString: #,0
+		lineageTag: 7a763b50-7c16-42c5-8757-269cf1953574
+
+	measure 'Repayment Status Badge' =
+			
+			VAR StatusText =
+			    SELECTEDVALUE(
+			        Fact_Repayments[Repayment_Status]
+			    )
+			
+			VAR BadgeColor =
+			    SWITCH(
+			        StatusText,
+			        "On-Time", "#A8E6C1",
+			        "Prepayment", "#A9D6F5",
+			        "Late", "#FFD08A",
+			        "Partial", "#D5B8F5",
+			        "Missed / Bounced", "#F5B7B1",
+			        "#D9E2EC"
+			    )
+			
+			VAR EncodedStatus =
+			    SUBSTITUTE(
+			        SUBSTITUTE(StatusText, "&", "&amp;"),
+			        " ", "%20"
+			    )
+			
+			VAR SVG =
+			    "<svg xmlns='http://www.w3.org/2000/svg'
+			    width='150' height='32' viewBox='0 0 150 32'>"
+			    &
+			    "<rect x='7' y='3' width='136' height='26'
+			    rx='13' fill='" & SUBSTITUTE(BadgeColor, "#", "%23") & "'/>"
+			    &
+			    "<text x='75' y='16'
+			    text-anchor='middle'
+			    dominant-baseline='middle'
+			    font-family='Segoe UI'
+			    font-size='12'
+			    font-weight='600'
+			    fill='%2317324D'>"
+			    & EncodedStatus &
+			    "</text></svg>"
+			
+			RETURN
+			    IF(
+			        ISBLANK(StatusText),
+			        BLANK(),
+			        "data:image/svg+xml;utf8," & SVG
+			    )
+		lineageTag: 618f0254-5f92-416c-ae49-91716fdae7ab
+
+	column Payment_ID
+		dataType: string
+		lineageTag: e9db5e32-b44c-4887-8201-6391ad3a395b
+		summarizeBy: none
+		sourceColumn: Payment_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Loan_ID
+		dataType: string
+		lineageTag: 82c5ede6-e570-4f23-9dd9-c14c99cab90b
+		summarizeBy: none
+		sourceColumn: Loan_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column EMI_Due_Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f23791d4-158a-416a-b3a4-98694d10834f
+		summarizeBy: none
+		sourceColumn: EMI_Due_Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Actual_Payment_Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: fbd0e0b6-5871-4921-b3a4-6f69d991b952
+		summarizeBy: none
+		sourceColumn: Actual_Payment_Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Scheduled_EMI
+		dataType: double
+		lineageTag: 13d82509-6f29-4112-938d-ad4c87eb9c1f
+		summarizeBy: sum
+		sourceColumn: Scheduled_EMI
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Principal_Paid
+		dataType: double
+		lineageTag: 08c5a484-29de-4960-a1ad-7412d32f3762
+		summarizeBy: sum
+		sourceColumn: Principal_Paid
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Interest_Paid
+		dataType: double
+		lineageTag: 531582d9-fa1b-40e3-b93b-4ce53b37fba4
+		summarizeBy: sum
+		sourceColumn: Interest_Paid
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Late_Fee_Paid
+		dataType: int64
+		formatString: 0
+		lineageTag: 0b6fbbad-31fa-4f67-aaf9-ec15f6d3e458
+		summarizeBy: sum
+		sourceColumn: Late_Fee_Paid
+
+		annotation SummarizationSetBy = Automatic
+
+	column Total_Amount_Paid
+		dataType: double
+		lineageTag: 80b0bdd7-69bc-4df2-bcf0-b7fb036e24ee
+		summarizeBy: sum
+		sourceColumn: Total_Amount_Paid
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Payment_Mode
+		dataType: string
+		lineageTag: 9c0d8b67-f7d4-4b1f-b31d-afa384ba6f13
+		summarizeBy: none
+		sourceColumn: Payment_Mode
+
+		annotation SummarizationSetBy = Automatic
+
+	column Repayment_Status
+		dataType: string
+		lineageTag: 7f9907ed-3404-40a4-bf98-4cee2a700620
+		summarizeBy: none
+		sourceColumn: Repayment_Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Repayment Status Dot' = UNICHAR(9679)
+		lineageTag: b49acb29-502c-49a0-958e-fa192ef66a99
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Repayment Status Color' =
+			
+			SWITCH(
+			    Fact_Repayments[Repayment_Status],
+			    "On-Time", "#A8E6C1",
+			    "Prepayment", "#A9D6F5",
+			    "Late", "#FFD08A",
+			    "Partial", "#D5B8F5",
+			    "Missed / Bounced", "#F5B7B1",
+			    "#D9E2EC"
+			)
+		lineageTag: 2ee3f000-546d-4399-99d4-98433fe62448
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Payment Mode Color' =
+			
+			SWITCH(
+			    Fact_Repayments[Payment_Mode],
+			    "Auto-Debit (NACH)", "#2585E8",
+			    "UPI", "#12B886",
+			    "Net Banking", "#F28C28",
+			    "Branch Cheque/Cash", "#9461D5")
+		lineageTag: 24fbd433-6d75-42aa-8a36-1118021106b5
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_Repayments = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolderPath, "\") & "\Fact_Repayments.csv"),[Delimiter=",", Columns=11, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Payment_ID", type text}, {"Loan_ID", type text}, {"EMI_Due_Date", type date}, {"Actual_Payment_Date", type date}, {"Scheduled_EMI", type number}, {"Principal_Paid", type number}, {"Interest_Paid", type number}, {"Late_Fee_Paid", Int64.Type}, {"Total_Amount_Paid", type number}, {"Payment_Mode", type text}, {"Repayment_Status", type text}}),
+				    #"Trimmed Text" = Table.TransformColumns(#"Changed Type",{{"Payment_ID", Text.Trim, type text}, {"Loan_ID", Text.Trim, type text}, {"Payment_Mode", Text.Trim, type text}, {"Repayment_Status", Text.Trim, type text}})
+				in
+				    #"Trimmed Text"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

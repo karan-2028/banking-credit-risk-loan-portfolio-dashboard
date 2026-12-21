@@ -1,0 +1,378 @@
+// BankCorp Credit Risk & Loan Portfolio Performance Dashboard
+// Extracted directly from powerbi/pbip/BankCorp.SemanticModel/definition/tables/*.tmdl
+// Total measures: 44 (40 original + 4 added UI/hygiene measures)
+
+// ===========================================================================
+// TABLE: Dim_Branches
+// ===========================================================================
+
+measure 'Total Branches' = DISTINCTCOUNT ( Dim_Branches[Branch_ID] )
+// formatString: #,0
+
+
+// ===========================================================================
+// TABLE: Dim_Customers
+// ===========================================================================
+
+measure 'Average Credit Score' =
+
+VAR SelectedBorrowers =
+    VALUES ( Fact_Loans[Customer_ID] )
+RETURN
+    CALCULATE (
+        AVERAGE ( Dim_Customers[Credit_Score] ),
+        TREATAS (
+            SelectedBorrowers,
+            Dim_Customers[Customer_ID]
+        )
+    )
+// formatString: #,0.00
+measure 'Average Annual Income' =
+
+VAR SelectedBorrowers =
+    VALUES ( Fact_Loans[Customer_ID] )
+RETURN
+    CALCULATE (
+        AVERAGE ( Dim_Customers[Annual_Income] ),
+        TREATAS (
+            SelectedBorrowers,
+            Dim_Customers[Customer_ID]
+        )
+    )
+// formatString: #,0.00
+measure 'Average DTI Ratio' =
+
+VAR BorrowersInCurrentLoanSelection =
+    VALUES ( Fact_Loans[Customer_ID] )
+VAR AverageDTIPercentagePoints =
+    CALCULATE (
+        AVERAGE ( Dim_Customers[DTI_Ratio_Pct] ),
+        TREATAS (
+            BorrowersInCurrentLoanSelection,
+            Dim_Customers[Customer_ID]
+        )
+    )
+RETURN
+    DIVIDE ( AverageDTIPercentagePoints, 100 )
+// formatString: 0.00%;-0.00%;0.00%
+measure 'Average Customer Age' =
+
+VAR SelectedBorrowers =
+    VALUES ( Fact_Loans[Customer_ID] )
+RETURN
+    CALCULATE (
+        AVERAGE ( Dim_Customers[Age] ),
+        TREATAS (
+            SelectedBorrowers,
+            Dim_Customers[Customer_ID]
+        )
+    )
+// formatString: #,0.00
+measure 'Total Customers' = DISTINCTCOUNT ( Dim_Customers[Customer_ID] )
+// formatString: #,0
+measure 'Selected Customer DTI' =
+
+VAR CustomerDTI =
+    SELECTEDVALUE(Dim_Customers[DTI_Ratio_Pct])
+RETURN
+    IF(
+        ISBLANK(CustomerDTI),
+        BLANK(),
+        FORMAT(CustomerDTI, "0.00") & "%"
+    )
+measure 'Selected Customer Age' = SELECTEDVALUE ( Dim_Customers[Age] )
+// formatString: 0
+measure 'Selected Customer Annual Income' = SELECTEDVALUE ( Dim_Customers[Annual_Income] )
+// formatString: #,0.00
+measure 'Selected Customer Credit Score' = SELECTEDVALUE ( Dim_Customers[Credit_Score] )
+// formatString: 0
+
+
+// ===========================================================================
+// TABLE: Fact_Loans
+// ===========================================================================
+
+measure 'Total Loan Amount' = SUM( Fact_Loans[Loan_Amount])
+// formatString: #,0
+measure 'Total Loans' = DISTINCTCOUNT ( Fact_Loans[Loan_ID] )
+// formatString: #,0
+measure 'Average Loan Amount' = AVERAGE ( Fact_Loans[Loan_Amount] )
+// formatString: #,0.00
+measure 'Defaulted Loans' =
+
+CALCULATE (
+    DISTINCTCOUNT ( Fact_Loans[Loan_ID] ),
+    Fact_Loans[Loan_Status]
+        IN {
+            "Default / NPA (90+ DPD)",
+            "Charged Off"
+        }
+)
+// formatString: #,0
+measure 'Default Rate' =
+
+DIVIDE (
+    [Defaulted Loans],
+    [Total Loans],
+    0
+)
+// formatString: 0.00%;-0.00%;0.00%
+measure 'At-Risk Loans' =
+
+CALCULATE (
+    DISTINCTCOUNT ( Fact_Loans[Loan_ID] ),
+    Fact_Loans[Loan_Status]
+        IN {
+            "Late (1-30 DPD)",
+            "Late (31-60 DPD)",
+            "Late (61-90 DPD)",
+            "Default / NPA (90+ DPD)",
+            "Charged Off"
+        }
+)
+// formatString: #,0
+measure 'Good/Performing Loans' = ```
+
+ CALCULATE(
+    DISTINCTCOUNT(Fact_Loans[Loan_ID] ),
+    Fact_Loans[Loan_Status]
+        IN { "Current", "Fully Paid"
+        }
+ )    
+```
+// formatString: #,0
+measure 'Good / Performing Loan Rate' =
+
+DIVIDE (
+    [Good/Performing Loans],
+    [Total Loans],
+    0
+)
+// formatString: 0.00%;-0.00%;0.00%
+measure 'At-Risk Loan Rate' =
+
+DIVIDE (
+    [At-Risk Loans],
+    [Total Loans],
+    0
+)
+// formatString: 0.00%;-0.00%;0.00%
+measure 'Late Loans' =
+
+CALCULATE (
+    DISTINCTCOUNT ( Fact_Loans[Loan_ID] ),
+    Fact_Loans[Loan_Status]
+        IN {
+            "Late (1-30 DPD)",
+            "Late (31-60 DPD)",
+            "Late (61-90 DPD)"
+        }
+)
+// formatString: #,0
+measure 'Late Loan Rate' =
+
+DIVIDE (
+    [Late Loans],
+    [Total Loans],
+    0
+)
+// formatString: 0.00%;-0.00%;0.00%
+measure 'Current Loans' =
+
+CALCULATE (
+    DISTINCTCOUNT ( Fact_Loans[Loan_ID] ),
+    Fact_Loans[Loan_Status] = "Current"
+)
+// formatString: #,0
+measure 'Fully Paid Loans' =
+
+CALCULATE (
+    DISTINCTCOUNT ( Fact_Loans[Loan_ID] ),
+    Fact_Loans[Loan_Status] = "Fully Paid"
+)
+// formatString: #,0
+measure 'Customers with Loans' =
+
+DISTINCTCOUNT ( Fact_Loans[Customer_ID] )
+// formatString: #,0
+measure 'Average Interest Rate' =
+
+DIVIDE (
+    AVERAGE ( Fact_Loans[Interest_Rate_Pct] ),
+    100
+)
+// formatString: 0.00%;-0.00%;0.00%
+measure 'Average Loan Tenure (Months)' =
+
+AVERAGE ( Fact_Loans[Tenure_Months] )
+// formatString: #,0.00
+measure 'Total Outstanding Principal' =
+
+SUM ( Fact_Loans[Outstanding_Principal] )
+// formatString: #,0.00
+measure 'Total Processing Fees' =
+
+SUM ( Fact_Loans[Processing_Fee] )
+// formatString: #,0
+measure 'Average Turnaround Days' =
+
+AVERAGE ( Fact_Loans[Turnaround_Time_Days] )
+// formatString: #,0.00
+measure 'Loan Status Color' =
+
+SWITCH(
+    SELECTEDVALUE(Fact_Loans[Loan_Status]),
+    "Current", "#21A366",
+    "Fully Paid", "#238BFA",
+    "Late (1-30 DPD)", "#FF8C24",
+    "Late (31-60 DPD)", "#F04B52",
+    "Late (61-90 DPD)", "#8B45C7",
+    "Default / NPA (90+ DPD)", "#6A1BB2",
+    "Charged Off", "#E91E63",
+    "#808080"
+)
+
+
+// ===========================================================================
+// TABLE: Fact_Repayments
+// ===========================================================================
+
+measure 'Total Payment Records' =
+
+DISTINCTCOUNT ( Fact_Repayments[Payment_ID] )
+// formatString: #,0
+measure 'Total Scheduled EMI' =
+
+SUM ( Fact_Repayments[Scheduled_EMI] )
+// formatString: #,0.00
+measure 'Paid-to-Scheduled Ratio' =
+
+DIVIDE (
+    [Total Amount Paid],
+    [Total Scheduled EMI],
+    0
+)
+// formatString: 0.00%;-0.00%;0.00%
+measure 'Total Amount Paid' =
+
+SUM ( Fact_Repayments[Total_Amount_Paid] )
+// formatString: #,0.00
+measure 'On-Time Payments' =
+
+CALCULATE (
+    DISTINCTCOUNT ( Fact_Repayments[Payment_ID] ),
+    Fact_Repayments[Repayment_Status] = "On-Time"
+)
+// formatString: #,0
+measure 'On-Time Payment Rate' =
+
+DIVIDE (
+    [On-Time Payments],
+    [Total Payment Records],
+    0
+)
+// formatString: 0.00%;-0.00%;0.00%
+measure 'Late Payments' =
+
+CALCULATE (
+    DISTINCTCOUNT ( Fact_Repayments[Payment_ID] ),
+    Fact_Repayments[Repayment_Status] = "Late"
+)
+// formatString: #,0
+measure 'Late Payment Rate' =
+
+DIVIDE (
+    [Late Payments],
+    [Total Payment Records],
+    0
+)
+// formatString: 0.00%;-0.00%;0.00%
+measure 'Partial Payments' =
+
+CALCULATE (
+    DISTINCTCOUNT ( Fact_Repayments[Payment_ID] ),
+    Fact_Repayments[Repayment_Status] = "Partial"
+)
+// formatString: #,0
+measure 'Missed/Bounced Payments' =
+
+CALCULATE (
+    DISTINCTCOUNT ( Fact_Repayments[Payment_ID] ),
+    Fact_Repayments[Repayment_Status] = "Missed / Bounced"
+)
+// formatString: #,0
+measure 'Prepayment Status Records' =
+
+CALCULATE (
+    DISTINCTCOUNT ( Fact_Repayments[Payment_ID] ),
+    Fact_Repayments[Repayment_Status] = "Prepayment"
+)
+// formatString: #,0
+measure 'Total Late Fees Paid' =
+
+SUM ( Fact_Repayments[Late_Fee_Paid] )
+// formatString: #,0
+measure 'Repayment Status Badge' =
+
+VAR StatusText =
+    SELECTEDVALUE(
+        Fact_Repayments[Repayment_Status]
+    )
+
+VAR BadgeColor =
+    SWITCH(
+        StatusText,
+        "On-Time", "#A8E6C1",
+        "Prepayment", "#A9D6F5",
+        "Late", "#FFD08A",
+        "Partial", "#D5B8F5",
+        "Missed / Bounced", "#F5B7B1",
+        "#D9E2EC"
+    )
+
+VAR EncodedStatus =
+    SUBSTITUTE(
+        SUBSTITUTE(StatusText, "&", "&amp;"),
+        " ", "%20"
+    )
+
+VAR SVG =
+    "<svg xmlns='http://www.w3.org/2000/svg'
+    width='150' height='32' viewBox='0 0 150 32'>"
+    &
+    "<rect x='7' y='3' width='136' height='26'
+    rx='13' fill='" & SUBSTITUTE(BadgeColor, "#", "%23") & "'/>"
+    &
+    "<text x='75' y='16'
+    text-anchor='middle'
+    dominant-baseline='middle'
+    font-family='Segoe UI'
+    font-size='12'
+    font-weight='600'
+    fill='%2317324D'>"
+    & EncodedStatus &
+    "</text></svg>"
+
+RETURN
+    IF(
+        ISBLANK(StatusText),
+        BLANK(),
+        "data:image/svg+xml;utf8," & SVG
+    )
+
+
+// ===========================================================================
+// TABLE: RefreshInfo
+// ===========================================================================
+
+measure 'Last Refresh Display' =
+
+VAR RefreshDateTime =
+    MAX(RefreshInfo[LastRefreshDateTime])
+RETURN
+    FORMAT(
+        RefreshDateTime,
+        "dd MMM yyyy  hh:mm AM/PM"
+    )
+
+
